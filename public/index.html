@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abdul Azeem Sikander | Portfolio</title>
+  <meta name="description" content="Portfolio of Abdul Azeem Sikander, student at Universität Potsdam. Skills, projects, certifications and contact." />
+  <meta property="og:title" content="Abdul Azeem Sikander | Portfolio" />
+  <meta property="og:description" content="Student at Universität Potsdam. Skills, projects, certifications and contact." />
+  <meta name="theme-color" content="#efebe3" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1c1a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23efebe3'%3EAS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#top" class="brand" aria-label="Back to top">
+      <span class="brand-mark">AS</span>
+      <span class="brand-name">Abdul Azeem Sikander</span>
+    </a>
+    <nav aria-label="Sections">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO / ABOUT -->
+    <section class="hero" id="about" aria-labelledby="hero-name">
+      <div class="hero-meta mono">
+        <span>Portfolio</span>
+        <span class="dash"></span>
+        <span id="year-label">2026</span>
+      </div>
+
+      <h1 id="hero-name" class="hero-name">
+        <span class="line"><span>Abdul</span></span>
+        <span class="line"><span><em>Azeem</em></span></span>
+        <span class="line"><span>Sikander<span class="dot">.</span></span></span>
+      </h1>
+
+      <aside class="hero-card" aria-label="Profile">
+        <div class="portrait" id="portrait">
+          <span class="monogram" aria-hidden="true">AS</span>
+        </div>
+        <dl class="facts mono">
+          <div><dt>Role</dt><dd id="fact-role">Student</dd></div>
+          <div><dt>At</dt><dd id="fact-uni">Universität Potsdam</dd></div>
+          <div><dt>Based</dt><dd>52.40° N, 13.06° E</dd></div>
+          <div><dt>Local time</dt><dd id="local-time">--:--</dd></div>
+        </dl>
+      </aside>
+
+      <div class="hero-body">
+        <div id="bio" class="bio"></div>
+        <ul id="highlights" class="highlights" hidden></ul>
+        <a href="#contact" class="cta">
+          <span>Let's connect</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section reveal" id="skills" aria-labelledby="skills-h">
+      <header class="section-head">
+        <span class="num mono">01</span>
+        <h2 id="skills-h">Skills</h2>
+        <span class="count mono" id="skills-count"></span>
+      </header>
+      <div id="skills-list" class="skills"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section reveal" id="projects" aria-labelledby="projects-h">
+      <header class="section-head">
+        <span class="num mono">02</span>
+        <h2 id="projects-h">Projects</h2>
+        <span class="count mono" id="projects-count"></span>
+      </header>
+      <ol id="projects-list" class="projects"></ol>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section reveal" id="certifications" aria-labelledby="certs-h">
+      <header class="section-head">
+        <span class="num mono">03</span>
+        <h2 id="certs-h">Certifications <em>&amp;</em> Achievements</h2>
+        <span class="count mono" id="certs-count"></span>
+      </header>
+      <ul id="certs-list" class="certs"></ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact reveal" id="contact" aria-labelledby="contact-h">
+      <header class="section-head">
+        <span class="num mono">04</span>
+        <h2 id="contact-h">Contact</h2>
+      </header>
+      <p class="contact-lede">Say hello<span class="dot">.</span></p>
+      <ul id="contact-list" class="contact-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>&copy; <span id="footer-year">2026</span> Abdul Azeem Sikander</span>
+    <span>Made in Potsdam</span>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <script src="/content.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
