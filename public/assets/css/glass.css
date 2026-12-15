@@ -1,0 +1,188 @@
+/* =====================================================================
+   Gradient backgrounds + iOS-style glass surfaces (on top of Strata; main.css is untouched).
+
+   Background: a soft "mesh" of four colour blobs on a fixed layer behind the content column.
+   The default (Aurora) needs no JS; html[data-bg] switches to another gradient, and
+   html[data-bg="plain"] turns it off. Each gradient has a light and a dark version.
+
+   Glass: cards, panels, chips and buttons are frosted (blur + saturation), slightly tinted,
+   with a bright 1px rim on the top edge, like iOS. The material tokens (--glass-*, --lens-*)
+   live in nav.css.
+   ===================================================================== */
+
+/* ---------- Gradient palettes ---------- */
+:root, html[data-theme="light"] {           /* Aurora (default): mint, sky, lilac */
+	--g-base: #f3f2ee;
+	--g1: #a6e6cf; --g2: #b3d2f6; --g3: #d8c8f4; --g4: #c9eee0;
+}
+html[data-theme="dark"] {
+	--g-base: #0b1020;
+	--g1: rgba(46, 170, 135, 0.38); --g2: rgba(56, 110, 220, 0.36); --g3: rgba(120, 80, 200, 0.32); --g4: rgba(30, 140, 160, 0.24);
+}
+
+html[data-bg="sunset"]                     { --g-base: #fbf2ec; --g1: #ffcaa9; --g2: #f7b0c1; --g3: #d2bff2; --g4: #ffe1a8; }
+html[data-bg="sunset"][data-theme="dark"]  { --g-base: #150f1c; --g1: rgba(230, 110, 80, 0.32); --g2: rgba(210, 80, 130, 0.32); --g3: rgba(120, 80, 200, 0.32); --g4: rgba(240, 170, 70, 0.18); }
+
+html[data-bg="ocean"]                      { --g-base: #eef4f8; --g1: #a3d4f6; --g2: #9cb8f2; --g3: #aeeceb; --g4: #cddbff; }
+html[data-bg="ocean"][data-theme="dark"]   { --g-base: #07131f; --g1: rgba(40, 120, 220, 0.38); --g2: rgba(20, 170, 190, 0.30); --g3: rgba(70, 80, 210, 0.32); --g4: rgba(40, 90, 160, 0.26); }
+
+html[data-bg="lavender"]                   { --g-base: #f6f2fa; --g1: #dccaf6; --g2: #f5c8e2; --g3: #c4ccf8; --g4: #efe2fb; }
+html[data-bg="lavender"][data-theme="dark"]{ --g-base: #120e1f; --g1: rgba(140, 90, 220, 0.34); --g2: rgba(210, 90, 170, 0.26); --g3: rgba(90, 100, 220, 0.30); --g4: rgba(170, 120, 230, 0.20); }
+
+html[data-bg="mint"]                       { --g-base: #f1f6f1; --g1: #bfecd9; --g2: #dbf2cc; --g3: #ade3e1; --g4: #eef6dc; }
+html[data-bg="mint"][data-theme="dark"]    { --g-base: #0a1614; --g1: rgba(60, 190, 150, 0.30); --g2: rgba(120, 190, 90, 0.20); --g3: rgba(40, 160, 170, 0.28); --g4: rgba(60, 190, 150, 0.15); }
+
+html[data-bg="dune"]                       { --g-base: #f5f1ea; --g1: #f3d8b0; --g2: #efc6a5; --g3: #e8dcc2; --g4: #f8e6c4; }
+html[data-bg="dune"][data-theme="dark"]    { --g-base: #17120c; --g1: rgba(200, 140, 70, 0.26); --g2: rgba(190, 100, 70, 0.22); --g3: rgba(170, 140, 90, 0.20); --g4: rgba(220, 170, 90, 0.15); }
+
+html[data-bg="dusk"]                       { --g-base: #f3eff5; --g1: #f8bcaa; --g2: #cab8ec; --g3: #a6bcee; --g4: #ffd5a6; }
+html[data-bg="dusk"][data-theme="dark"]    { --g-base: #0d1226; --g1: rgba(240, 120, 110, 0.30); --g2: rgba(130, 100, 220, 0.32); --g3: rgba(50, 90, 200, 0.36); --g4: rgba(250, 160, 80, 0.18); }
+
+html[data-bg="graphite"]                   { --g-base: #f2f2f3; --g1: #d9dbe0; --g2: #cbced6; --g3: #e7e5e2; --g4: #d6d9df; }
+html[data-bg="graphite"][data-theme="dark"]{ --g-base: #0e0f12; --g1: rgba(255, 255, 255, 0.08); --g2: rgba(140, 150, 170, 0.14); --g3: rgba(255, 255, 255, 0.05); --g4: rgba(120, 130, 150, 0.11); }
+
+/* ---------- The mesh layer ----------
+   Blobs sit mostly to the right: on desktop the left 35% is covered by the sidebar. */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(55vmax 45vmax at 92% 4%,  var(--g1), transparent 62%),
+		radial-gradient(50vmax 42vmax at 48% 100%, var(--g2), transparent 62%),
+		radial-gradient(42vmax 38vmax at 104% 72%, var(--g3), transparent 62%),
+		radial-gradient(36vmax 30vmax at 58% 34%, var(--g4), transparent 64%),
+		var(--g-base);
+	transition: background 0.4s ease;
+}
+html[data-bg="plain"] body::before { display: none; }
+
+/* ---------- Glass surface tokens ---------- */
+:root, html[data-theme="light"] {
+	--surface: rgba(255, 255, 255, 0.56);
+	--surface-edge: rgba(255, 255, 255, 0.75);
+	--surface-shadow: 0 22px 44px -30px rgba(40, 40, 70, 0.38), 0 2px 6px -3px rgba(40, 40, 70, 0.08);
+	--chip: rgba(255, 255, 255, 0.55);
+	--chip-edge: rgba(255, 255, 255, 0.8);
+}
+html[data-theme="dark"] {
+	--surface: rgba(24, 30, 50, 0.52);
+	--surface-edge: rgba(255, 255, 255, 0.10);
+	--surface-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.8), 0 2px 6px -3px rgba(0, 0, 0, 0.4);
+	--chip: rgba(255, 255, 255, 0.06);
+	--chip-edge: rgba(255, 255, 255, 0.13);
+}
+
+/* ---------- Panels: About, Projects, Skills, Certifications + the experience/education cards ---------- */
+#main > :is(#about, #projects, #skills, #certifications),
+#main .entry {
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 40%),
+		var(--surface);
+	-webkit-backdrop-filter: blur(24px) saturate(1.7);
+	backdrop-filter: blur(24px) saturate(1.7);
+	border: 1px solid var(--surface-edge);
+	box-shadow: inset 0 1px 0 var(--glass-rim), var(--surface-shadow);
+}
+#main > :is(#about, #projects, #skills, #certifications) {
+	padding: 1.8em 2em 0.7em;
+	border-radius: 22px;
+}
+#main .entry { border-radius: 20px; }
+#main .entry:hover {
+	border-color: color-mix(in srgb, #49bf9d 40%, var(--surface-edge));
+	box-shadow: inset 0 1px 0 var(--glass-rim), 0 26px 46px -26px rgba(40, 60, 70, 0.45);
+}
+html[data-theme="dark"] #main .entry:hover { box-shadow: inset 0 1px 0 var(--glass-rim), 0 26px 46px -24px rgba(0, 0, 0, 0.85); }
+
+/* Panels replace the dividers between sections. */
+#main > section { border-top-color: transparent; }
+#main > section:not(:first-of-type) { margin-top: 1.25em; padding-top: 2.5em; }
+#main > :is(#projects, #skills, #certifications) { padding-top: 1.8em; }
+#main > :is(#experience, #education) > h2 { padding-left: 0.2em; }
+
+@media screen and (max-width: 736px) {
+	#main > :is(#about, #projects, #skills, #certifications) { padding: 1.35em 1.25em 0.45em; border-radius: 18px; }
+	#main .entry { border-radius: 16px; }
+}
+
+/* ---------- Chips: tags + date pills ---------- */
+ul.tags li,
+.entry-dates {
+	background: var(--chip);
+	border: 1px solid var(--chip-edge);
+	box-shadow: inset 0 1px 0 var(--glass-rim);
+}
+ul.tags li:hover { border-color: color-mix(in srgb, #49bf9d 55%, var(--chip-edge)); }
+.entry.is-current .entry-dates {
+	background: color-mix(in srgb, #49bf9d 14%, var(--chip));
+	border-color: color-mix(in srgb, #49bf9d 45%, transparent);
+}
+/* Skills sit on a panel already: hairlines between groups instead of boxes. */
+.skill-group { border-bottom-color: color-mix(in srgb, var(--rule) 70%, transparent); }
+
+/* ---------- Logo tiles: white glass tile with a rim ---------- */
+.entry-logo {
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: 14px;
+	box-shadow: inset 0 1px 0 #ffffff, 0 6px 16px -8px rgba(40, 40, 70, 0.35);
+}
+
+/* ---------- Buttons: glass capsules (Download CV) ---------- */
+#main .button {
+	height: auto;
+	padding: 0.8em 1.5em;
+	line-height: 1.2;
+	border: 1px solid var(--glass-edge);
+	border-radius: 999px;
+	background: var(--lens-bg);
+	-webkit-backdrop-filter: blur(16px) saturate(1.6);
+	backdrop-filter: blur(16px) saturate(1.6);
+	box-shadow: inset 0 1px 0 var(--glass-rim), var(--lens-shadow);
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+#main .button:hover {
+	transform: translateY(-1px);
+	border-color: color-mix(in srgb, #49bf9d 55%, var(--glass-edge));
+	box-shadow: inset 0 1px 0 var(--glass-rim), 0 10px 22px -10px rgba(40, 60, 70, 0.45);
+}
+#main .button:active { transform: scale(0.98); }
+#main .button.icon::before { color: #2f9e7e; }
+html[data-theme="dark"] #main .button.icon::before { color: #5fd3b0; }
+
+/* ---------- Sidebar: frosted ring on the portrait, location as a glass chip ---------- */
+#header .image.avatar img {
+	padding: 4px;
+	background: rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 36px -12px rgba(0, 0, 0, 0.75);
+}
+#header .intro-loc {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.55em 1.1em;
+	background: rgba(255, 255, 255, 0.08);
+	-webkit-backdrop-filter: blur(12px) saturate(1.4);
+	backdrop-filter: blur(12px) saturate(1.4);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+	color: rgba(255, 255, 255, 0.86);
+}
+
+/* No backdrop-filter support: make surfaces nearly solid so text stays readable. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	#main > :is(#about, #projects, #skills, #certifications), #main .entry { background: var(--content-bg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#main .button, #main .button:hover { transform: none; }
+}
+
+/* ---------- Placeholders ----------
+   Elements marked .todo still say "TODO" in the HTML so they are easy to find, but public visitors
+   don't see them. preview.js adds .show-todo in customize mode (?customize). */
+html:not(.show-todo) .todo { display: none !important; }
+.todo { outline: 1px dashed #d4a017; outline-offset: 3px; }

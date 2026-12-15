@@ -9,16 +9,29 @@
 		<title>Abdul Azeem Sikander · ML &amp; Data Science</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<script>document.documentElement.className += " js";</script>
+		<script src="assets/js/theme.js"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/nav.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<link rel="stylesheet" href="assets/css/glass.css" />
+		<!-- Customize panel: owner-only, shown with ?customize -->
+		<link rel="stylesheet" href="assets/css/preview.css" />
+		<script src="assets/js/preview.js"></script>
 	</head>
 	<body class="is-preload">
 
-		<!-- Header -->
+		<!-- Header (left sidebar) -->
 			<header id="header">
 				<div class="inner">
-					<a href="#one" class="image avatar"><img src="images/avatar.jpg" alt="" /></a>
-					<h1><strong>Abdul Azeem Sikander</strong><br />ML &amp; Data Science · Working Student at Fraunhofer HHI<br />Berlin, Germany</h1>
+					<a href="#about" class="image avatar"><img src="images/avatar.jpg" alt="Abdul Azeem Sikander" /></a>
+					<h1 class="intro-name">Abdul Azeem Sikander</h1>
+					<p class="intro-role">ML &amp; Data Science</p>
+					<p class="intro-org">Working Student at Fraunhofer HHI</p>
+					<p class="intro-loc"><span class="icon solid fa-map-marker-alt" aria-hidden="true"></span>Berlin, Germany</p>
 				</div>
 			</header>
 
@@ -27,69 +40,243 @@
 				<nav id="topnav" aria-label="Main navigation">
 					<button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 					<ul id="nav-links">
-						<li><a href="#one">About</a></li>
-						<li><a href="#two">Experience</a></li>
+						<li><a href="#about">About</a></li>
+						<li><a href="#experience">Experience</a></li>
+						<li><a href="#education">Education</a></li>
 						<li><a href="#projects">Projects</a></li>
-						<li><a href="#three">Contact</a></li>
+						<li><a href="#skills">Skills</a></li>
+						<li class="todo"><a href="#certifications">Certifications</a></li>
 					</ul>
+					<button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+						<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg>
+						<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+					</button>
 				</nav>
 
-				<!-- One: About -->
-					<section id="one">
+				<!-- About -->
+					<section id="about">
 						<header class="major">
-							<h2>EEG pipelines at Fraunhofer HHI.<br />Building evaluated LLM applications.</h2>
+							<h2>EEG pipelines at Fraunhofer HHI. <br />Building evaluated LLM applications.</h2>
 						</header>
-						<p>I work on EEG data pipelines in PyTorch for epileptic seizure detection as a working student at Fraunhofer HHI, and I'm finishing my M.Sc. in Data Science at Universität Potsdam.</p>
-						<p>Before data science I spent two years as a Technical Support Engineer at Motive. Right now I'm building LLM applications (RAG, agents, evaluation). The first public project with a live demo ships in January 2027.</p>
+						<p>Data scientist with a Master's in Computer Science, now finishing an M.Sc. in Data Science at Universität Potsdam.</p>
+						<p>Most of my work so far has been in research teams: a Master's thesis at Fraunhofer HHI that compares about 3,500 models across three public EEG datasets, and a live multi-language survey platform at HPI, from data collection to export. I like the slow part of research, where messy data turns into something you can trust and publish.</p>
 						<ul class="actions">
-							<li><a href="cv.pdf" class="button">Download CV</a></li>
+							<li><a href="cv.pdf" class="button icon solid fa-download" download="Abdul_Azeem_Sikander_CV.pdf">Download CV</a></li>
 						</ul>
 					</section>
 
-				<!-- Two: Experience -->
-					<section id="two">
-						<h2>Experience</h2>
-						<h3>Working Student, Fraunhofer HHI</h3>
-						<p><em>TODO MM/YYYY – present · Berlin</em><br />EEG data pipelines in PyTorch for epileptic seizure detection.</p>
-						<h3>Working Student, Hasso Plattner Institute</h3>
-						<p><em>TODO MM/YYYY – MM/YYYY · Potsdam</em><br />TODO: one honest line about what I did.</p>
-						<h3>Technical Support Engineer, Motive</h3>
-						<p><em>2021 – 2023</em><br />TODO: one honest line about what I did.</p>
+				<!-- Work Experience -->
+					<section id="experience">
+						<h2><span class="emoji" aria-hidden="true">💼</span> Work Experience</h2>
+						<div class="entries">
+
+							<article class="entry is-current">
+								<div class="entry-logo"><img src="images/logos/hhi.svg" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>AI Engineer (Student Research Assistant)</h3>
+											<p class="entry-org"><a href="https://www.hhi.fraunhofer.de/en.html" target="_blank" rel="noopener">Fraunhofer HHI</a> · Berlin · Hybrid · Master's thesis</p>
+										</div>
+										<span class="entry-dates">May 2025 – Present</span>
+									</div>
+									<ul class="entry-points">
+										<li>Master's thesis on how lossy EEG compression affects seizure detection.</li>
+										<li>Built one pipeline for three public EEG datasets (22, 29 and 2 channels).</li>
+										<li>Trained <strong>~3,500 models</strong> on a SLURM GPU cluster; compared them with Wilcoxon tests, Holm correction and bootstrap CIs.</li>
+									</ul>
+									<ul class="tags"><li>PyTorch</li><li>SLURM</li><li>Apptainer</li><li>EEG</li><li>Statistics</li></ul>
+								</div>
+							</article>
+
+							<article class="entry">
+								<div class="entry-logo"><img src="images/logos/argus.png" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>Full Stack Developer</h3>
+											<p class="entry-org"><a href="https://argus-health.de/" target="_blank" rel="noopener">ARGUS Health</a> · Berlin · Remote · Freelance</p>
+										</div>
+										<span class="entry-dates">Sep 2025 – Aug 2026</span>
+									</div>
+									<ul class="entry-points todo">
+										<li>TODO: three bullets on what you built and with what.</li>
+									</ul>
+								</div>
+							</article>
+
+							<article class="entry">
+								<div class="entry-logo"><img src="images/logos/hpi.png" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>Research Assistant</h3>
+											<p class="entry-org"><a href="https://hpi.de/" target="_blank" rel="noopener">Hasso Plattner Institute</a> · App Development &amp; Data Analysis · Potsdam · Working Student</p>
+										</div>
+										<span class="entry-dates">Sep 2025 – Mar 2026</span>
+									</div>
+									<ul class="entry-points">
+										<li>Built and ran <strong>NoHarm</strong>, a research survey in <strong>11 languages</strong> (Flask, SQL), deployed with CI/CD on HPI's cloud.</li>
+										<li>Automated the survey data pipeline, with <strong>~80% less</strong> manual reporting.</li>
+										<li>Wrote Reddit and Twitter bots to recruit participants within community rules.</li>
+									</ul>
+									<ul class="tags"><li>Python</li><li>Flask</li><li>SQL</li><li>CI/CD</li><li>REST APIs</li></ul>
+								</div>
+							</article>
+
+							<article class="entry">
+								<div class="entry-logo entry-logo--fill"><img src="images/logos/fiverr.png" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>Web Developer</h3>
+											<p class="entry-org"><a href="https://www.fiverr.com/azeemsikander" target="_blank" rel="noopener">Fiverr</a> · Remote · Freelance</p>
+										</div>
+										<span class="entry-dates">Apr 2019 – May 2025</span>
+									</div>
+									<ul class="entry-points todo">
+										<li>TODO: three bullets on the kind of clients and projects.</li>
+									</ul>
+								</div>
+							</article>
+
+							<article class="entry">
+								<div class="entry-logo"><img src="images/logos/motive.png" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>Technical Support Engineer</h3>
+											<p class="entry-org"><a href="https://gomotive.com/" target="_blank" rel="noopener">Motive</a> · Islamabad, Pakistan · Full-time · Specialist, then Engineer</p>
+										</div>
+										<span class="entry-dates">Nov 2021 – Oct 2023</span>
+									</div>
+									<ul class="entry-points">
+										<li>Diagnosed AI dashcam hardware and data-upload issues with AWS, Redash and Grafana.</li>
+										<li>Helped identify <strong>85%</strong> of defective dashcams in a company-wide diagnostic effort.</li>
+										<li>Streamlined RMA workflows for <strong>25% faster</strong> device replacement.</li>
+									</ul>
+									<ul class="tags"><li>AWS</li><li>Redash</li><li>Grafana</li><li>Salesforce</li><li>Zendesk</li></ul>
+								</div>
+							</article>
+
+						</div>
+					</section>
+
+				<!-- Education -->
+					<section id="education">
+						<h2><span class="emoji" aria-hidden="true">🎓</span> Education</h2>
+						<div class="entries">
+
+							<article class="entry is-current">
+								<div class="entry-logo"><img src="images/logos/potsdam.png" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>M.Sc. Data Science</h3>
+											<p class="entry-org"><a href="https://www.uni-potsdam.de/en/" target="_blank" rel="noopener">Universität Potsdam</a> · Potsdam, Germany · Golm campus</p>
+										</div>
+										<span class="entry-dates">Oct 2023 – May 2027 <span class="entry-note">(expected)</span></span>
+									</div>
+									<p class="entry-desc">Master's thesis at Fraunhofer HHI: <em>Impact of Lossy EEG Compression on Seizure Detection Performance</em>. Course at HPI: Biostatistics &amp; Epidemiological Data Analysis with R.</p>
+								</div>
+							</article>
+
+							<article class="entry">
+								<div class="entry-logo"><img src="images/logos/fast.png" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>MS Computer Science</h3>
+											<p class="entry-org"><a href="https://nu.edu.pk/" target="_blank" rel="noopener">FAST-NUCES</a> · National University of Computer and Emerging Sciences · Pakistan</p>
+										</div>
+										<span class="entry-dates">2019 – 2021</span>
+									</div>
+									<p class="entry-desc"><span class="emoji" aria-hidden="true">🥈</span> <strong>Silver Medalist</strong> · CGPA 3.82 / 4 · <strong>A+</strong> in master's thesis research</p>
+								</div>
+							</article>
+
+							<article class="entry">
+								<div class="entry-logo"><img src="images/logos/numl.png" alt="" loading="lazy" /></div>
+								<div class="entry-body">
+									<div class="entry-head">
+										<div class="entry-titles">
+											<h3>BS Computer Science</h3>
+											<p class="entry-org"><a href="https://numl.edu.pk/" target="_blank" rel="noopener">NUML</a> · National University of Modern Languages · Pakistan</p>
+										</div>
+										<span class="entry-dates">Aug 2015 – Aug 2019</span>
+									</div>
+									<p class="entry-desc"><span class="emoji" aria-hidden="true">🥇</span> <strong>Gold Medalist</strong> · CGPA 3.75 / 4</p>
+								</div>
+							</article>
+
+						</div>
 					</section>
 
 				<!-- Projects -->
 					<section id="projects">
-						<h2>Projects</h2>
+						<h2><span class="emoji" aria-hidden="true">🚀</span> Projects</h2>
 						<p>Flagship LLM project: live demo coming January 2027.</p>
 					</section>
 
-				<!-- Three: Contact -->
-					<section id="three">
-						<h2>Get In Touch</h2>
-						<ul class="labeled-icons">
-							<li>
-								<h3 class="icon solid fa-envelope"><span class="label">Email</span></h3>
-								<a href="mailto:TODO">TODO@email</a>
-							</li>
-							<li>
-								<h3 class="icon solid fa-map-marker-alt"><span class="label">Location</span></h3>
-								Berlin, Germany
-							</li>
-						</ul>
+				<!-- Skills -->
+					<section id="skills">
+						<h2>Skills</h2>
+						<div class="skills-grid">
+							<div class="skill-group">
+								<h3>Data &amp; Statistics</h3>
+								<ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>R</li><li>SQL</li><li>PySpark</li><li>Hypothesis testing (Wilcoxon, Holm)</li><li>Bootstrap CIs</li><li>Cross-validation</li></ul>
+							</div>
+							<div class="skill-group">
+								<h3>Machine Learning</h3>
+								<ul class="tags"><li>PyTorch</li><li>scikit-learn</li><li>Deep learning for time series</li><li>NLP</li><li>LLMs</li><li>RAG</li><li>LangGraph</li></ul>
+							</div>
+							<div class="skill-group">
+								<h3>Time Series &amp; Signals</h3>
+								<ul class="tags"><li>ARIMA</li><li>Prophet</li><li>Sensor &amp; EEG data</li><li>Filtering</li><li>STFT</li></ul>
+							</div>
+							<div class="skill-group">
+								<h3>Data Collection</h3>
+								<ul class="tags"><li>Web scraping</li><li>REST APIs</li><li>Reddit, Twitter &amp; Bluesky APIs</li><li>Merging &amp; cleaning research datasets</li></ul>
+							</div>
+							<div class="skill-group">
+								<h3>Engineering</h3>
+								<ul class="tags"><li>Git</li><li>Docker</li><li>Linux</li><li>GitHub Actions</li><li>CI/CD</li><li>Flask</li><li>FastAPI</li><li>LaTeX</li></ul>
+							</div>
+							<div class="skill-group">
+								<h3>Compute &amp; Cloud</h3>
+								<ul class="tags"><li>SLURM</li><li>Apptainer</li><li>NVIDIA A100 GPUs</li><li>AWS</li><li>Azure</li><li>GCP</li></ul>
+							</div>
+							<div class="skill-group">
+								<h3>Visualization</h3>
+								<ul class="tags"><li>matplotlib</li><li>Power BI</li><li>Grafana</li><li>Redash</li></ul>
+							</div>
+							<div class="skill-group">
+								<h3>Languages</h3>
+								<ul class="tags"><li>English (C1)</li><li>German (B2)</li><li>Urdu (native)</li></ul>
+							</div>
+						</div>
 					</section>
+
+				<!-- Certifications -->
+					<section id="certifications" class="todo">
+						<h2>Certifications</h2>
+						<p>TODO: add certificates (title, issuer, year, verification link).</p>
+					</section>
+
 
 			</div>
 
-		<!-- Footer -->
+		<!-- Footer: Strata moves this into the left sidebar on desktop -->
 			<footer id="footer">
 				<div class="inner">
 					<ul class="icons">
-						<li><a href="https://github.com/abdulazeemsikander" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						<li><a href="TODO" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-						<li><a href="mailto:TODO" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						<li><a href="https://www.linkedin.com/in/azeemsikander/" class="icon brands fa-linkedin-in social social--linkedin" title="LinkedIn" target="_blank" rel="noopener me"><span class="label">LinkedIn</span></a></li>
+						<li><a href="https://github.com/abdulazeemsikander" class="icon brands fa-github social social--github" title="GitHub" target="_blank" rel="noopener me"><span class="label">GitHub</span></a></li>
+						<li><a href="https://www.fiverr.com/azeemsikander" class="icon social social--fiverr" title="Fiverr" target="_blank" rel="noopener me"><span class="fi-glyph" aria-hidden="true">fi</span><span class="label">Fiverr</span></a></li>
+						<li><a href="mailto:azeemsikander@hotmail.com" class="icon solid fa-envelope social social--email" title="azeemsikander@hotmail.com"><span class="label">Email</span></a></li>
 					</ul>
 					<ul class="copyright">
-						<li>&copy; 2026 Abdul Azeem Sikander</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+						<li>&copy; 2026 Abdul Azeem Sikander</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li><li>Photo: <a href="https://unsplash.com/de/fotos/ein-wunderschones-palastgebaude-mit-einer-kuppel-3605MWgS8N0">Lizixi Zhu / Unsplash</a></li>
 					</ul>
 				</div>
 			</footer>
