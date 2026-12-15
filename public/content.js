@@ -1,42 +1,33 @@
-/*
-  ─────────────────────────────────────────────────────────────
-  PORTFOLIO CONTENT — edit this file to update the site.
-  Everything on the page is generated from the object below.
-  Empty lists show a tidy "coming soon" state automatically.
-  ─────────────────────────────────────────────────────────────
-*/
 window.PORTFOLIO = {
   name: "Abdul Azeem Sikander",
-  role: "Student",
-  university: "Universität Potsdam",
-  location: "Potsdam, Germany",
+  role: "ML & Data Science · Working Student at Fraunhofer HHI",
+  university: "M.Sc. Data Science, Universität Potsdam (thesis in final stage)",
+  location: "Berlin, Germany",
 
-  // One or two short paragraphs about you. Wrap words in **double stars** to bold them.
   bio: [
-    "I'm a student at **Universität Potsdam**, building things, learning in public and collecting the projects and certificates that mark the way.",
+    "I work on **EEG data pipelines in PyTorch for epileptic seizure detection** as a working student at **Fraunhofer HHI**, and I'm finishing my M.Sc. in Data Science at Universität Potsdam.",
+    "Before data science I spent two years as a **Technical Support Engineer at Motive**. Right now I'm building LLM applications (RAG, agents, evaluation). The first public project with a live demo ships in January 2027.",
   ],
 
-  // Short facts shown under the bio, e.g. "Dean's List, 2025" or "Motto: ship small, ship often".
-  highlights: [],
+  highlights: [
+    "Working Student, Fraunhofer HHI: EEG pipelines, seizure detection (TODO: since MM/YYYY)",
+    "Working Student, Hasso Plattner Institute (TODO: MM/YYYY – MM/YYYY)",
+    "Technical Support Engineer, Motive (2021 – 2023)",
+    "M.Sc. & B.Sc. Computer Science (Pakistan, recognised in Germany)",
+    "English C1 · German B1",
+  ],
 
-  // Optional: path to a profile photo placed in the /public folder, e.g. "me.jpg".
-  // Leave empty to show the monogram.
-  photo: "",
+  photo: "",   // optional: put me.jpg in /public and write "me.jpg"
 
-  // Skills: plain strings, e.g. ["Python", "Machine Learning", "React", "Git", "Linux"]
-  skills: [],
+  skills: ["Python", "PyTorch", "Git"],   // provisional: see the test below
 
-  // Projects: { title, description, tags: [], link }
-  // e.g. { title: "Spam Classifier", description: "Naive Bayes model for SMS spam.", tags: ["Python", "ML"], link: "https://github.com/..." }
-  projects: [],
+  projects: [],   // stays empty until Flagship 1 has a live demo
 
-  // Certifications & achievements: { title, issuer, year, link }
-  certifications: [],
+  certifications: [],   // only real certificates with a verifiable link
 
-  // Contact links. Leave a value empty and it shows as "link coming soon".
   contact: {
-    email: "",     // e.g. "you@example.com"
-    github: "",    // e.g. "https://github.com/your-username"
-    linkedin: "",  // e.g. "https://www.linkedin.com/in/your-profile"
+    email: "TODO",
+    github: "https://github.com/abdulazeemsikander",
+    linkedin: "TODO",
   },
 };
