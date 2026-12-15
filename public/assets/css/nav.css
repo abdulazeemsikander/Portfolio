@@ -1,0 +1,99 @@
+/* Top navigation for the content column (added on top of Strata; main.css is untouched). */
+
+html { scroll-behavior: smooth; }
+
+#main > section { scroll-margin-top: 4.5em; }
+
+/* Strata removes the top border/spacing only from #main > section:first-child.
+   The nav is now the first child, so restore that look for the first section. */
+#topnav + section {
+	border-top: 0;
+	margin-top: 0;
+	padding-top: 0;
+}
+
+#topnav {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	margin: 0 0 3em 0;
+	padding: 0.75em 0;
+	background: rgba(255, 255, 255, 0.96);
+	border-bottom: 1px solid #efefef;
+}
+
+#nav-links {
+	display: flex;
+	gap: 2em;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+#nav-links li { padding: 0; }
+
+#nav-links a {
+	color: #787878;
+	border-bottom: 0;
+	text-decoration: none;
+	font-size: 0.9em;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	transition: color 0.2s ease-in-out;
+}
+
+#nav-links a:hover,
+#nav-links a.active { color: #49bf9d; }
+
+.nav-toggle {
+	all: unset;
+	display: none;
+	cursor: pointer;
+	padding: 0.5em;
+}
+
+.nav-toggle span {
+	display: block;
+	width: 24px;
+	height: 2px;
+	background: #787878;
+	transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.nav-toggle:focus-visible { outline: 2px solid #49bf9d; outline-offset: 2px; }
+
+@media screen and (max-width: 980px) {
+
+	.nav-toggle {
+		display: inline-flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	#nav-links {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		gap: 0;
+		background: #ffffff;
+		border-bottom: 1px solid #efefef;
+	}
+
+	#topnav.open #nav-links { display: flex; }
+
+	#nav-links a {
+		display: block;
+		padding: 0.9em 1.5em;
+	}
+
+	#topnav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+	#topnav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+	#topnav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+}
